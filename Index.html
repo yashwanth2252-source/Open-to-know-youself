@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prank Resistance Profile™</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f14;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+    h1 { color: #00ffd5; }
+    button {
+      background: #00ffd5;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .progress {
+      height: 6px;
+      background: #333;
+      margin: 15px 0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #00ffd5;
+      transition: 0.4s;
+    }
+    .option {
+      display: block;
+      margin: 10px;
+      padding: 10px;
+      border: 1px solid #00ffd5;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .loader {
+      font-size: 18px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    .glitch {
+      animation: glitch 0.3s infinite;
+    }
+    @keyframes glitch {
+      0% { transform: translate(2px, 0); }
+      50% { transform: translate(-2px, 0); }
+      100% { transform: translate(2px, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="intro">
+      <h1>Prank Resistance Profile™</h1>
+      <p>Measuring how easily you can be fooled…</p>
+      <p style="font-size:12px; opacity:0.6">Used by 10,000+ users worldwide</p>
+      <button onclick="startTest()">Start Analysis</button>
+    </div><div id="quiz" class="hidden">
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <p id="reaction" style="opacity:0.7"></p>
+</div>
+
+<div id="loading" class="hidden">
+  <p class="loader" id="loadText">Scanning decision patterns…</p>
+</div>
+
+<div id="result" class="hidden">
+  <h2>Prank Resistance Score: <span id="score"></span>% 🛡️</h2>
+  <p>Highly Alert 👀<br>Hard to Trick 😏<br>Analytical Thinker 🧠</p>
+  <p>AI Confidence Level: 96%</p>
+  <p id="desc"></p>
+  <button onclick="finalTwist()">Reveal Final Result</button>
+</div>
+
+<div id="twist" class="hidden">
+  <h2 class="glitch">😈 Final Analysis</h2>
+  <p>It's actually difficult to prank you…</p>
+  <p>You're clever…</p>
+  <h3>…but I still did something and got you 😂🔥</h3>
+  <button onclick="location.reload()">Test your friends</button>
+</div>
+
+  </div><script>
+const questions = [
+  {
+    q: "When someone compliments you suddenly, you…",
+    a: ["Believe them", "Doubt them", "Analyze intention"]
+  },
+  {
+    q: "You receive a suspicious link. You…",
+    a: ["Click instantly", "Ignore it", "Check it first"]
+  },
+  {
+    q: "Your friends try to surprise you. You…",
+    a: ["Get excited", "Stay neutral", "Expect something fishy"]
+  },
+  {
+    q: "Pick your instinct:",
+    a: ["Trust 🤝", "Logic 🧠", "Gut ⚡"]
+  },
+  {
+    q: "Someone tells a shocking story. You…",
+    a: ["Believe", "Question", "Verify"]
+  }
+];
+
+let index = 0;
+let score = 0;
+
+function startTest() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[index];
+  document.getElementById("question").innerText = q.q;
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  q.a.forEach((opt, i) => {
+    const btn = document.createElement("div");
+    btn.className = "option";
+    btn.innerText = opt;
+    btn.onclick = () => select(i);
+    optionsDiv.appendChild(btn);
+  });
+
+  document.getElementById("bar").style.width = ((index / questions.length) * 100) + "%";
+}
+
+function select(i) {
+  if (i === 2) score += 20;
+  if (i === 1) score += 10;
+
+  document.getElementById("reaction").innerText = "Interesting choice…";
+
+  setTimeout(() => {
+    index++;
+    if (index < questions.length) {
+      loadQuestion();
+    } else {
+      showLoading();
+    }
+  }, 600);
+}
+
+function showLoading() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("loading").classList.remove("hidden");
+
+  const texts = [
+    "Scanning decision patterns…",
+    "Evaluating prank resistance level…",
+    "Detecting awareness signals…"
+  ];
+
+  let i = 0;
+  const interval = setInterval(() => {
+    document.getElementById("loadText").innerText = texts[i++];
+    if (i >= texts.length) {
+      clearInterval(interval);
+      showResult();
+    }
+  }, 1500);
+}
+
+function showResult() {
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  let finalScore = Math.min(100, score + 50);
+  document.getElementById("score").innerText = finalScore;
+  document.getElementById("desc").innerText =
+    "You are not easily fooled. You question situations, observe details, and stay one step ahead.";
+}
+
+function finalTwist() {
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("twist").classList.remove("hidden");
+}
+</script></body>
+</html>
